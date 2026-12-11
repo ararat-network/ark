@@ -48,7 +48,7 @@ FROM builder-base AS release-builder
 RUN contrib/scripts/check-wasmvm-libs.sh \
  && python3 contrib/scripts/release-build.py --inside
 
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS runtime
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS runtime
 RUN apk add --no-cache ca-certificates curl jq \
  && addgroup -g 1025 nonroot \
  && adduser -D -u 1025 -G nonroot nonroot
@@ -68,7 +68,7 @@ CMD ["start"]
 
 # Collect against the exact runtime and builder outputs, never a second apk resolution.
 # Recipe execution has no host mounts, build secrets, or root privileges.
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS source-tools
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS source-tools
 RUN apk add --no-cache python3 git abuild xz zstd bzip2 curl spdx-licenses-text \
  && adduser -D collector && mkdir /output && chown collector /output
 COPY contrib/scripts/package-os-source.py /collector.py
