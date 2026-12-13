@@ -14,9 +14,9 @@ RUN apk add --no-cache build-base git file linux-headers eudev-dev python3
 # their release names. Bump the three ARGs together with the go.mod
 # requirement; the grep below fails the build when they drift, and
 # contrib/scripts/check-wasmvm-libs.sh holds release builds to the same ARGs.
-ARG WASMVM_VERSION=v3.0.9
-ARG WASMVM_SHA256_AARCH64=807308ec23f0f7b07dd46f4de93781ee99928476afe122f889e9a9872eb0c200
-ARG WASMVM_SHA256_X86_64=c97a69713914a47427cace2523c2cf47d60155b3f3e84787982b68956bb1dfcc
+ARG WASMVM_VERSION=v3.0.10
+ARG WASMVM_SHA256_AARCH64=c580240c4c81862687bd3e28722d046511d74c3c73544d1df2886f6b13e89690
+ARG WASMVM_SHA256_X86_64=6b61a55dc23ce9d045faf0e1e36c3b8d78c45e957be9c6be94eb51c9f18a4406
 ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.aarch64.a /lib/libwasmvm_muslc.aarch64.a
 ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.x86_64.a
 RUN echo "${WASMVM_SHA256_AARCH64}  /lib/libwasmvm_muslc.aarch64.a" | sha256sum -c - \
