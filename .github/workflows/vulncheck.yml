@@ -28,7 +28,7 @@ jobs:
       # Pinned by commit, like the CodeQL references: an action is code that
       # runs in CI. Tool versions come from mise.toml, so this workflow names
       # none of them and cannot drift from a developer's shell.
-      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+      - uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
 
       - run: make vulncheck
 
