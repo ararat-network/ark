@@ -4,7 +4,7 @@
 
 # Base images are pinned by digest; the tag beside each digest names what
 # the digest was resolved from. Dependabot bumps the pair together.
-FROM golang:1.27-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS builder-base
+FROM golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS builder-base
 WORKDIR /work
 # Record actual static-library owners; installed build tools alone do not prove linkage.
 RUN apk add --no-cache build-base git file linux-headers eudev-dev python3
@@ -48,7 +48,7 @@ FROM builder-base AS release-builder
 RUN contrib/scripts/check-wasmvm-libs.sh \
  && python3 contrib/scripts/release-build.py --inside
 
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS runtime
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS runtime
 RUN apk add --no-cache ca-certificates curl jq \
  && addgroup -g 1025 nonroot \
  && adduser -D -u 1025 -G nonroot nonroot
@@ -68,7 +68,7 @@ CMD ["start"]
 
 # Collect against the exact runtime and builder outputs, never a second apk resolution.
 # Recipe execution has no host mounts, build secrets, or root privileges.
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS source-tools
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS source-tools
 RUN apk add --no-cache python3 git abuild xz zstd bzip2 curl spdx-licenses-text \
  && adduser -D collector && mkdir /output && chown collector /output
 COPY contrib/scripts/package-os-source.py /collector.py
